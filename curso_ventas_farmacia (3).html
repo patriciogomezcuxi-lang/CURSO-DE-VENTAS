@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso: Ventas y Atención al Cliente en Farmacia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a7a4a;
+    --verde-claro: #27a862;
+    --verde-suave: #e8f7ef;
+    --blanco: #ffffff;
+    --gris: #f4f6f5;
+    --texto: #1c2b24;
+    --acento: #f0a500;
+    --acento-suave: #fff8e6;
+    --rojo: #d64242;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--gris);
+    color: var(--texto);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f4a2c 0%, #1a7a4a 50%, #27a862 100%);
+    color: white;
+    padding: 60px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '+';
+    font-size: 400px;
+    font-weight: 900;
+    position: absolute;
+    right: -60px;
+    top: -80px;
+    opacity: 0.07;
+    line-height: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    opacity: 0.88;
+    max-width: 580px;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--acento);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* NAV ÍNDICE */
+  .indice {
+    background: white;
+    border-bottom: 3px solid var(--verde);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .indice::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .tab:hover { color: var(--verde); }
+  .tab.active { color: var(--verde); border-bottom-color: var(--verde); }
+
+  /* CONTENIDO */
+  .contenido { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .modulo { display: none; animation: fadeIn 0.35s ease; }
+  .modulo.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECCIÓN HEADER */
+  .seccion-header {
+    background: white;
+    border-left: 5px solid var(--verde);
+    padding: 28px 32px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .seccion-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--verde);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .seccion-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--texto);
+    margin-bottom: 10px;
+  }
+  .seccion-header p { color: #555; font-size: 1.05rem; }
+
+  /* TARJETAS */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px; }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--verde);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(0,0,0,0.1); }
+  .card-icon { font-size: 2rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--verde); }
+  .card p { font-size: 0.95rem; color: #555; }
+
+  .card.acento { border-top-color: var(--acento); }
+  .card.acento h3 { color: #b07a00; }
+  .card.rojo { border-top-color: var(--rojo); }
+  .card.rojo h3 { color: var(--rojo); }
+
+  /* PASOS */
+  .paso {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e8ede9;
+    transition: border-color 0.2s;
+  }
+  .paso:hover { border-color: var(--verde-claro); }
+  .paso-num {
+    background: var(--verde);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .paso-contenido h3 { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+  .paso-contenido p { font-size: 0.93rem; color: #555; }
+
+  /* ALERTA / CONSEJO */
+  .alerta {
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    padding: 18px 22px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  .alerta strong { color: #8a6000; }
+
+  .consejo {
+    background: var(--verde-suave);
+    border-left: 4px solid var(--verde);
+    padding: 18px 22px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  .consejo strong { color: var(--verde); }
+
+  .error-box {
+    background: #fff0f0;
+    border-left: 4px solid var(--rojo);
+    padding: 18px 22px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 16px;
+    font-size: 0.93rem;
+  }
+  .error-box strong { color: var(--rojo); }
+
+  /* DIÁLOGO / EJEMPLO */
+  .dialogo {
+    background: #f9fafb;
+    border: 1px solid #dde3df;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .dialogo-titulo {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--verde);
+    margin-bottom: 16px;
+  }
+  .burbuja {
+    margin-bottom: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .burbuja-rol {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    white-space: nowrap;
+    padding-top: 2px;
+    min-width: 70px;
+  }
+  .burbuja-texto {
+    background: white;
+    border: 1px solid #e0e5e2;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.93rem;
+    flex: 1;
+  }
+  .burbuja-texto.verde { background: var(--verde-suave); border-color: #b5dcc8; }
+
+  /* QUIZ */
+  .quiz-box {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+    margin-bottom: 24px;
+  }
+  .quiz-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 20px; }
+  .quiz-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    border: 2px solid #e0e5e2;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .quiz-opcion:hover { border-color: var(--verde); background: var(--verde-suave); }
+  .quiz-opcion.correcta { border-color: var(--verde); background: var(--verde-suave); }
+  .quiz-opcion.incorrecta { border-color: var(--rojo); background: #fff0f0; }
+  .quiz-feedback {
+    font-size: 0.9rem;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--verde-suave); color: #1a6a3d; }
+  .quiz-feedback.fail { background: #fff0f0; color: #b03030; }
+
+  /* DATOS DEL PARTICIPANTE */
+  .datos-box {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+    margin-bottom: 24px;
+    border-left: 5px solid var(--verde);
+  }
+  .datos-box h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 6px; }
+  .datos-box .datos-explicacion { font-size: 0.9rem; color: #556; margin-bottom: 20px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--texto); }
+  .form-group label .req { color: var(--rojo); }
+  .form-group small { font-size: 0.78rem; color: #778; }
+  .form-group input {
+    padding: 12px 14px;
+    border: 2px solid #e0e5e2;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { outline: none; border-color: var(--verde); }
+  .aviso {
+    display: none;
+    background: #fff0f0;
+    color: #b03030;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+  .aviso.show { display: block; }
+  #resultado-resumen { font-size: 0.95rem; opacity: 0.9; margin-top: -6px; margin-bottom: 14px; }
+  .btn-descarga { background: var(--acento); color: white; }
+  .btn-descarga:hover { background: #d89400; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* TABLA */
+  .tabla { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.93rem; }
+  .tabla th { background: var(--verde); color: white; padding: 12px 16px; text-align: left; font-weight: 600; }
+  .tabla td { padding: 11px 16px; border-bottom: 1px solid #e0e5e2; }
+  .tabla tr:nth-child(even) td { background: var(--verde-suave); }
+  .tabla tr:last-child td { border-bottom: none; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin-bottom: 24px; }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef1ef;
+    font-size: 0.95rem;
+    align-items: flex-start;
+  }
+  .checklist li::before {
+    content: '✓';
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* PROGRESO */
+  .progress-bar {
+    background: #dde3df;
+    border-radius: 99px;
+    height: 6px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* CIERRE */
+  .cierre {
+    background: linear-gradient(135deg, #0f4a2c, #1a7a4a);
+    color: white;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .cierre h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 14px; }
+  .cierre p { opacity: 0.85; max-width: 500px; margin: 0 auto; }
+
+  /* BTN NAV */
+  .btn-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .btn-primario { background: var(--verde); color: white; }
+  .btn-primario:hover { background: #15623c; }
+  .btn-secundario { background: white; color: var(--verde); border: 2px solid var(--verde); }
+  .btn-secundario:hover { background: var(--verde-suave); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 60px; }
+    .contenido { padding: 24px 16px 60px; }
+    .seccion-header { padding: 20px; }
+    .paso { flex-direction: column; gap: 12px; }
+    .burbuja-rol { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">📋 Capacitación Profesional</div>
+  <h1>Ventas y Atención al Cliente en Farmacia</h1>
+  <p>Un curso práctico y claro para que cada vendedor desarrolle las habilidades necesarias para atender mejor y vender más.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Módulos</span></div>
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Técnicas prácticas</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Aplicable desde hoy</span></div>
+  </div>
+</div>
+
+<div class="indice" id="indice">
+  <div class="tab active" onclick="mostrarModulo(0)">📌 Intro</div>
+  <div class="tab" onclick="mostrarModulo(1)">1 · Atención al Cliente</div>
+  <div class="tab" onclick="mostrarModulo(2)">2 · Comunicación</div>
+  <div class="tab" onclick="mostrarModulo(3)">3 · Técnicas de Venta</div>
+  <div class="tab" onclick="mostrarModulo(4)">4 · Manejo de Objeciones</div>
+  <div class="tab" onclick="mostrarModulo(5)">5 · Casos Prácticos</div>
+  <div class="tab" onclick="mostrarModulo(6)">✅ Evaluación</div>
+</div>
+
+<div class="contenido">
+
+  <!-- ====== INTRO ====== -->
+  <div class="modulo visible" id="mod-0">
+    <div class="seccion-header">
+      <div class="seccion-num">Introducción al curso</div>
+      <h2>¿Por qué es importante capacitarse en ventas?</h2>
+      <p>Trabajar en una farmacia no es solo entregar medicamentos. Es acompañar a personas que muchas veces llegan con miedo, dolor o dudas. Esta guía te dará herramientas concretas para que puedas atender mejor, vender con seguridad y sentirte más seguro en cada momento de tu jornada.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>Tu rol es más importante de lo que parece</h3>
+        <p>Eres la primera persona que el cliente ve al entrar. Antes de que digas una sola palabra, ya estás generando una impresión. Una buena actitud desde el inicio hace que el cliente confíe en ti y en la farmacia.</p>
+      </div>
+      <div class="card acento">
+        <div class="card-icon">🎯</div>
+        <h3>¿Qué vas a aprender en este curso?</h3>
+        <p>Aprenderás paso a paso cómo saludar correctamente, cómo escuchar al cliente, cómo recomendar productos con seguridad, cómo manejar situaciones difíciles y cómo cerrar ventas de manera honesta y profesional.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>¿Por qué te conviene capacitarte?</h3>
+        <p>Un vendedor capacitado no solo vende más — también tiene menos conflictos con clientes, comete menos errores y trabaja con más confianza en sí mismo. Eso se nota en el día a día.</p>
+      </div>
+      <div class="card acento">
+        <div class="card-icon">🤝</div>
+        <h3>Vender bien no es engañar</h3>
+        <p>En una farmacia, la confianza del cliente vale más que cualquier venta puntual. Jamás se recomienda algo que no sirva solo para vender más. El objetivo es ayudar — la venta es una consecuencia natural de hacerlo bien.</p>
+      </div>
+    </div>
+
+    <div class="consejo">
+      <strong>💡 Piénsalo así:</strong> El cliente que se siente bien atendido vuelve — y trae a otros. El cliente que se siente mal atendido no vuelve — y además le cuenta a sus conocidos. Tu atención tiene un efecto mucho más grande de lo que imaginas.
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" disabled>← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(1)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 1 ====== -->
+  <div class="modulo" id="mod-1">
+    <div class="seccion-header">
+      <div class="seccion-num">Módulo 1</div>
+      <h2>Atención al Cliente de Calidad</h2>
+      <p>Dar una buena atención no es complicado, pero sí requiere hábito. La buena noticia es que con estos 5 pasos puedes transformar cada atención en una experiencia positiva para el cliente — y para ti también.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:16%"></div></div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem">Los 5 pasos de una buena atención</h3>
+
+    <div class="paso">
+      <div class="paso-num">1</div>
+      <div class="paso-contenido">
+        <h3>Saluda mirando al cliente — siempre</h3>
+        <p>Di "Buenos días / tardes / noches" mirando directamente al cliente, con una sonrisa natural. Parece simple, pero marca una gran diferencia. Un saludo frío o sin levantar la vista hace que el cliente sienta que molesta. En cambio, un saludo cálido le dice: "Aquí estás en buenas manos."</p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">2</div>
+      <div class="paso-contenido">
+        <h3>Escucha primero — no interrumpas</h3>
+        <p>Deja que el cliente termine de explicar lo que necesita antes de hablar. Muchas veces el cliente no dice todo de golpe — necesita un momento para ordenar sus ideas. Si lo interrumpes, puede sentir que no lo estás escuchando, y eso genera desconfianza desde el inicio.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">3</div>
+      <div class="paso-contenido">
+        <h3>Haz la pregunta clave antes de recomendar</h3>
+        <p>Si no quedó claro qué necesita, pregunta con respeto antes de ofrecer cualquier producto. Ejemplos: <em>"¿Es para usted o para otra persona?"</em>, <em>"¿Tiene receta médica?"</em>, <em>"¿Ha tomado antes algún medicamento para esto?"</em>. Una sola buena pregunta puede cambiar completamente tu recomendación.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">4</div>
+      <div class="paso-contenido">
+        <h3>Explica el producto con palabras simples</h3>
+        <p>No uses términos técnicos que el cliente no entienda. En lugar de decir "Este fármaco es un AINE de segunda generación", di "Este medicamento alivia el dolor e inflamación, y es suave con el estómago." Si hay dos opciones, explica la diferencia en una sola frase clara para que el cliente pueda decidir sin confundirse.</p>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="paso-num">5</div>
+      <div class="paso-contenido">
+        <h3>Cierra la atención con calidez</h3>
+        <p>Antes de despedirte, pregunta: <em>"¿Hay algo más en lo que le pueda ayudar?"</em> Luego termina con algo humano: <em>"Que se mejore pronto"</em> o <em>"Que tenga buen día."</em> El cliente recuerda cómo se sintió al final de la atención tanto como al inicio — ese último segundo importa.</p>
+      </div>
+    </div>
+
+    <div class="alerta" style="margin-top:24px">
+      <strong>⚠️ El error más frecuente:</strong> Atender al cliente mientras haces otra cosa — contar dinero, ordenar el estante, hablar con un compañero. Aunque creas que lo estás manejando bien, el cliente lo nota y siente que no es importante. Dale toda tu atención mientras te está hablando.
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Comparación rápida: ¿Qué sí y qué no?</h3>
+    <table class="tabla">
+      <thead><tr><th>✅ Haz esto</th><th>❌ Evita esto — y por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Mira al cliente cuando te habla</td><td>Mirar el celular o la pantalla — el cliente siente que no importa</td></tr>
+        <tr><td>Habla con tono calmado y claro</td><td>Hablar muy rápido o con impaciencia — el cliente se confunde o se intimida</td></tr>
+        <tr><td>Usa el nombre del cliente si lo conoces</td><td>Decir "oye" o "señora" en tono frío — suena despectivo sin querer</td></tr>
+        <tr><td>Confirma que el cliente entendió la indicación</td><td>Entregar el producto sin explicación — puede tomarlo mal y culpar a la farmacia</td></tr>
+        <tr><td>Ofrece un complemento si tiene sentido real</td><td>Empujar productos innecesarios — destruye la confianza del cliente</td></tr>
+      </tbody>
+    </table>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(0)">← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(2)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 2 ====== -->
+  <div class="modulo" id="mod-2">
+    <div class="seccion-header">
+      <div class="seccion-num">Módulo 2</div>
+      <h2>Comunicación Efectiva</h2>
+      <p>Comunicarse bien no significa usar palabras bonitas o complicadas. Significa que el cliente entiende exactamente lo que le dices y se va con la información correcta — sin confusión, sin dudas.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">🗣️</div>
+        <h3>Comunicación verbal: lo que dices</h3>
+        <p>Usa palabras simples y cotidianas. Habla a un ritmo moderado — no muy rápido. Cuando termines de explicar algo, verifica que el cliente entendió preguntando: <em>"¿Le quedó claro cómo se toma?"</em></p>
+      </div>
+      <div class="card acento">
+        <div class="card-icon">🙌</div>
+        <h3>Comunicación no verbal: lo que transmites sin hablar</h3>
+        <p>Tu postura, tu mirada y tus gestos dicen más que las palabras. Una postura erguida y una mirada tranquila transmiten seguridad. Cruzarte de brazos o mirar hacia otro lado transmite desinterés — aunque no lo quieras.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem">Mira la diferencia: el mismo cliente, dos vendedores distintos</h3>
+    <p style="margin-bottom:16px;color:#555;font-size:0.95rem">El mismo cliente entra a buscar algo para el dolor de cabeza. Observa cómo cambia completamente la experiencia según cómo responde el vendedor:</p>
+
+    <div class="dialogo">
+      <div class="dialogo-titulo">❌ Así NO se debe atender</div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Buenos días, necesito algo para el dolor de cabeza.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor</span>
+        <span class="burbuja-texto">El paracetamol está ahí, en el estante 3. Son $1,20.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Ah... ¿Y cuánto tomo?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor</span>
+        <span class="burbuja-texto">Dice en la caja.</span>
+      </div>
+    </div>
+    <div class="error-box"><strong>¿Qué falló aquí?</strong> El vendedor no preguntó nada, no explicó nada y dejó que el cliente se fuera con dudas. El cliente se fue con el producto, pero sin sentirse bien atendido — y probablemente no vuelve.</div>
+
+    <div class="dialogo">
+      <div class="dialogo-titulo">✅ Así SÍ se atiende bien</div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Buenos días, necesito algo para el dolor de cabeza.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor</span>
+        <span class="burbuja-texto verde">Buenos días. Para recomendarle lo más adecuado: ¿tiene fiebre también o es solo el dolor de cabeza? ¿Está tomando algún otro medicamento actualmente?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">No, solo dolor de cabeza desde esta mañana.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor</span>
+        <span class="burbuja-texto verde">Perfecto. Le recomiendo este paracetamol de 500mg, que está a $1,20. Tome una pastilla cada 8 horas, solo cuando sienta el dolor — no es necesario tomarlo si ya no duele. Si en 24 horas no mejora, lo ideal es que consulte a un médico. ¿Alguna duda?</span>
+      </div>
+    </div>
+
+    <div class="consejo">
+      <strong>💡 ¿Notaste la diferencia?</strong> El segundo vendedor hizo 2 preguntas antes de recomendar. Eso no solo mejora la recomendación — también le demuestra al cliente que le importa su situación, no solo cerrar la venta.
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Frases que generan confianza — úsalas a diario</h3>
+    <ul class="checklist">
+      <li><strong>"¿Me podría contar un poco más sobre el síntoma?"</strong> — así puedes recomendar con criterio, no al azar.</li>
+      <li><strong>"Este producto tiene la misma fórmula, pero le sale más económico."</strong> — demuestra honestidad y el cliente lo aprecia.</li>
+      <li><strong>"¿Ya ha tomado este medicamento antes o es la primera vez?"</strong> — evita reacciones adversas y genera seguridad.</li>
+      <li><strong>"Le explico rápidamente cómo se toma para que no tenga dudas."</strong> — hace sentir al cliente que está en buenas manos.</li>
+      <li><strong>"Si tiene cualquier duda, puede volver o llamarnos."</strong> — deja la puerta abierta y fideliza al cliente.</li>
+    </ul>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(1)">← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(3)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 3 ====== -->
+  <div class="modulo" id="mod-3">
+    <div class="seccion-header">
+      <div class="seccion-num">Módulo 3</div>
+      <h2>Técnicas de Venta en Farmacia</h2>
+      <p>Vender en farmacia no significa convencer a alguien de comprar algo que no necesita. Significa ayudar al cliente a encontrar la mejor solución — y hacerlo de una manera que genere confianza a largo plazo.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">🔼</div>
+        <h3>Venta complementaria — ofrece lo que sí le ayuda</h3>
+        <p>Consiste en ofrecer un producto adicional que complementa lo que el cliente ya lleva. Por ejemplo: si compra jarabe para la tos, ofrecerle pastillas para la garganta o vitamina C. <strong>Clave:</strong> solo si realmente tiene sentido para su situación.</p>
+      </div>
+      <div class="card acento">
+        <div class="card-icon">⬆️</div>
+        <h3>Mejora de producto — muestra la mejor opción</h3>
+        <p>Cuando el cliente pide algo básico pero su situación requiere algo mejor, puedes mostrárselo con honestidad. Por ejemplo: si pide vitamina C simple y menciona que trabaja bajo mucho estrés, puedes sugerirle un multivitamínico completo explicando por qué le conviene más.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏷️</div>
+        <h3>Genéricos vs. de marca — explica sin confundir</h3>
+        <p>Cuando el cliente pregunta la diferencia, explica con claridad: <em>"Tienen exactamente la misma fórmula activa. La diferencia es el precio — el genérico es más económico."</em> Luego deja que el cliente decida. No ocultes ninguna de las dos opciones.</p>
+      </div>
+      <div class="card acento">
+        <div class="card-icon">🎁</div>
+        <h3>Productos de temporada</h3>
+        <p>En Ecuador, la época de lluvias trae más gripes y resfriados; el verano costeño aumenta la demanda de protectores solares y sueros. Anticiparse y tener visibilidad de estos productos aumenta las ventas de forma natural.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem">La técnica FAB: Feature – Advantage – Benefit</h3>
+    <p style="margin-bottom:16px;color:#555">En lugar de solo describir el producto, explica qué problema resuelve. Esta técnica se llama FAB:</p>
+
+    <table class="tabla">
+      <thead><tr><th>Componente</th><th>¿Qué significa?</th><th>Ejemplo en farmacia</th></tr></thead>
+      <tbody>
+        <tr><td><strong>F — Feature</strong><br><em>(Característica)</em></td><td>Lo que tiene el producto</td><td>"Este ibuprofeno de 400mg viene en caja de 10 tabletas a $2,50."</td></tr>
+        <tr><td><strong>A — Advantage</strong><br><em>(Ventaja)</em></td><td>Lo que lo hace diferente o mejor</td><td>"Actúa en menos de 30 minutos y también baja la fiebre."</td></tr>
+        <tr><td><strong>B — Benefit</strong><br><em>(Beneficio)</em></td><td>Lo que le sirve al cliente en su vida real</td><td>"Así puede trabajar o cuidar a su familia sin que el dolor lo detenga."</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alerta">
+      <strong>⚠️ Importante:</strong> Nunca ofrecer un producto complementario sin que tenga sentido para la situación del cliente. La venta forzada arruina la confianza y la reputación de la farmacia.
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:8px">Ejemplo de venta complementaria bien hecha</h3>
+    <div class="dialogo">
+      <div class="dialogo-titulo">💬 Ejemplo en caja</div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Llevo este antibiótico que me recetó el médico.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor</span>
+        <span class="burbuja-texto verde">Perfecto. ¿Sabía que al tomar antibióticos se recomienda acompañarlos con un probiótico? Ayuda a proteger la flora intestinal y evitar malestar estomacal. Tenemos uno económico aquí, está a $3,80. Muchos clientes que lo han usado no han sentido molestias estomacales durante el tratamiento.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">No lo sabía, ¡dame uno!</span>
+      </div>
+    </div>
+    <div class="consejo">
+      <strong>💡 ¿Por qué funcionó?</strong> El vendedor explicó el motivo de la recomendación (proteger el estómago), dio el precio sin que el cliente pregunte, y usó una experiencia real de otros clientes para generar confianza. No presionó — informó.
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(2)">← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(4)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 4 ====== -->
+  <div class="modulo" id="mod-4">
+    <div class="seccion-header">
+      <div class="seccion-num">Módulo 4</div>
+      <h2>Manejo de Objeciones y Clientes Difíciles</h2>
+      <p>No todos los clientes llegan con buena disposición — algunos vienen cansados, preocupados o ya frustrados. Saber manejar esas situaciones con calma y sin ponerte a la defensiva es una habilidad que marca la diferencia entre un vendedor regular y uno excelente.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem">Las 3 objeciones más frecuentes — y cómo responderlas</h3>
+    <p style="margin-bottom:16px;color:#555;font-size:0.95rem">Una objeción es cuando el cliente pone una barrera antes de comprar. No significa que no quiere — significa que necesita más información o seguridad. Aquí están las más comunes en farmacia:</p>
+
+    <div class="error-box">
+      <strong>1. Objeción de precio:</strong> "Está muy caro."<br>
+      <span style="color:#555;margin-top:8px;display:block">No te pongas a la defensiva ni bajes el precio sin consultar. Reconoce su preocupación y muestra una alternativa: <em>"Entiendo perfectamente. Tenemos una versión genérica con exactamente la misma fórmula que cuesta menos. ¿Le gustaría verla?"</em> Así el cliente siente que le ayudas, no que le discutes.</span>
+    </div>
+    <div class="error-box">
+      <strong>2. Objeción de desconfianza:</strong> "No sé si esto me sirva."<br>
+      <span style="color:#555;margin-top:8px;display:block">El cliente está dudando — eso es normal y válido. No lo presiones. Valida su duda y da seguridad con información concreta: <em>"Es completamente normal dudar antes de tomar un medicamento. Este producto está indicado exactamente para lo que me describe. Y si quiere más seguridad, también puede consultarlo con su médico — nosotros le podemos decir la dosis exacta."</em></span>
+    </div>
+    <div class="error-box">
+      <strong>3. Cliente molesto por espera o error:</strong> "¡Cuánto demoran! / ¡Me dieron el producto equivocado!"<br>
+      <span style="color:#555;margin-top:8px;display:block">No busques culpables ni te justifiques. Primero reconoce el problema, luego actúa: <em>"Tiene toda la razón, le pido disculpas sinceras. Vamos a solucionarlo ahora mismo."</em> Decir "tiene razón" no significa que seas culpable — significa que tomas en serio su queja.</span>
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">El método E.A.R. — tres pasos para calmar cualquier situación difícil</h3>
+    <p style="margin-bottom:16px;color:#555;font-size:0.95rem">Este método funciona porque sigue el orden natural en que una persona baja la guardia. Si te saltas un paso, no funciona igual:</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">👂</div>
+        <h3>E — Escucha sin interrumpir</h3>
+        <p>Deja que el cliente exprese su molestia completa, sin cortarlo. Puede parecer difícil cuando alguien habla con enojo, pero es el paso más importante: el cliente que se siente escuchado automáticamente baja la tensión. Interrumpir solo lo frustra más.</p>
+      </div>
+      <div class="card rojo">
+        <div class="card-icon">🤗</div>
+        <h3>A — Acepta y empatiza</h3>
+        <p>Valida cómo se siente con una frase como: <em>"Entiendo que eso es frustrante"</em> o <em>"Tiene razón en molestarse."</em> Importante: esto no significa que tengas la culpa — significa que entiendes cómo se siente. Es la diferencia entre discutir y conectar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>R — Resuelve o deriva</h3>
+        <p>Una vez que el cliente se siente escuchado y validado, ofrece una solución concreta. Si no puedes resolverlo tú solo, llama al supervisor con calma — nunca le digas al cliente "ese no es mi problema." Siempre debe irse con una respuesta.</p>
+      </div>
+    </div>
+
+    <div class="consejo">
+      <strong>💡 Regla de oro — memorízala:</strong> Jamás discutas con un cliente, aunque tengas razón. En una discusión, aunque ganes el argumento, pierdes al cliente — y eso le hace daño a la farmacia. Mantén tu tono tranquilo aunque el cliente levante la voz. Tu calma es tu herramienta más poderosa.
+    </div>
+
+    <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Estas frases están prohibidas — y te explicamos por qué</h3>
+    <ul class="checklist">
+      <li style="color:#555"><span style="color:var(--rojo);font-weight:700">❌ "Eso no es mi culpa."</span> — Aunque sea verdad, el cliente escucha que no te importa su problema. Genera más enojo inmediatamente.</li>
+      <li style="color:#555"><span style="color:var(--rojo);font-weight:700">❌ "Siempre ha sido así."</span> — Invalida la queja y le dice al cliente que su problema no tiene solución. Es la frase más desmotivadora que puede escuchar.</li>
+      <li style="color:#555"><span style="color:var(--rojo);font-weight:700">❌ "Debió haberlo revisado antes."</span> — Estás culpando al cliente de su propio problema. Eso nunca termina bien — ni para él ni para ti.</li>
+      <li style="color:#555"><span style="color:var(--rojo);font-weight:700">❌ "Cálmese."</span> — Nadie en la historia se ha calmado porque alguien le dijo que se calme. Al contrario: esa frase suele elevar aún más la tensión.</li>
+    </ul>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(3)">← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(5)">Siguiente módulo →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 5 ====== -->
+  <div class="modulo" id="mod-5">
+    <div class="seccion-header">
+      <div class="seccion-num">Módulo 5</div>
+      <h2>Casos Prácticos</h2>
+      <p>Aquí aplicamos todo lo que aprendiste en los módulos anteriores. Lee cada caso como si estuvieras tú detrás del mostrador — piensa cómo responderías, y luego mira la solución con su explicación. No hay trampa: en la vida real estas situaciones pasan todos los días.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+
+    <h3 style="margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.3rem">Caso 1: El cliente indeciso</h3>
+    <div class="dialogo">
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Quiero vitaminas, pero no sé qué comprar. Hay tantas opciones...</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">No se preocupe, lo ayudo. ¿Tiene alguna necesidad específica? ¿Se cansa mucho, tiene defensas bajas, o simplemente quiere mantenerse bien en general?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Me canso bastante, trabajo todo el día.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Entonces le recomiendo este complejo B, que ayuda con la energía y el sistema nervioso. Está a $4,50 y dura un mes. Es el más pedido por personas que trabajan jornadas largas.</span>
+      </div>
+    </div>
+    <div class="consejo"><strong>Aprendizaje:</strong> Al cliente indeciso no le muestres 10 opciones porque eso lo confunde más. Hazle 1 o 2 preguntas para entender qué necesita y luego recomiéndale UNA sola opción, con precio claro y una razón concreta. Eso da confianza y facilita la decisión.</div>
+
+    <h3 style="margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Caso 2: El cliente que quiere un medicamento sin receta</h3>
+    <div class="dialogo">
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Deme amoxicilina, pero no tengo receta.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Entiendo que lo necesita, pero la amoxicilina es un antibiótico que requiere receta médica por ley. Vendérselo sin receta podría hacerle daño en vez de ayudarlo. ¿Le puedo sugerir consultar en una clínica cercana o llamar a su médico?</span>
+      </div>
+    </div>
+    <div class="alerta"><strong>Importante:</strong> Nunca vender medicamentos de venta con receta sin ella. Es ilegal y pone en riesgo la salud del cliente y la licencia de la farmacia.</div>
+
+    <h3 style="margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:8px">Caso 3: El cliente que reclama por el precio</h3>
+    <div class="dialogo">
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">¡En la farmacia de la esquina esto costaba $1,50 menos!</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Entiendo que busca el mejor precio, es completamente lógico. Le comento que este producto es 100% original, con garantía y cadena de frío controlada. Si el precio es un factor importante, tenemos una alternativa genérica con exactamente la misma fórmula activa a $2,80. ¿Le gustaría verla?</span>
+      </div>
+    </div>
+    <div class="consejo"><strong>Aprendizaje:</strong> Nunca entres en una guerra de precios ni hables mal de la competencia — eso resta profesionalismo. En cambio, explica el valor de lo que ofreces (garantía, originalidad, calidad) y ten siempre lista una alternativa más económica. El cliente que entiende la diferencia elige con más confianza.</div>
+
+    <h3 style="margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Caso 4: Cliente con urgencia</h3>
+    <div class="dialogo">
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">¡Rápido, necesito algo para bajar la fiebre! Mi hijo tiene 39°C.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Tranquila, lo atiendo ahora mismo. ¿Cuántos años tiene su hijo? ¿Ya le dio algo antes?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Tiene 4 años y no le he dado nada.</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Le recomiendo este paracetamol pediátrico en jarabe — es el más seguro para niños. Está a $2,90. La dosis para su peso es de 5ml cada 6 horas. Dé la primera dosis en casa y si la fiebre no baja en 2 horas, o si supera los 40°C, llévelo al médico de inmediato.</span>
+      </div>
+    </div>
+    <div class="consejo"><strong>Aprendizaje:</strong> Ante urgencias, la calma del vendedor es lo que más tranquiliza al cliente. No te pongas nervioso con ellos — haz dos preguntas rápidas (edad y si ya tomó algo) y da una respuesta directa con el producto, el precio y la dosis. Eso demuestra profesionalismo y genera confianza en segundos.</div>
+
+    <h3 style="margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:24px">Caso 5: Genérico vs. marca — explicar la diferencia sin confundir</h3>
+    <div class="dialogo">
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">¿Por qué este ibuprofeno cuesta $4,50 y ese otro solo $1,80? ¿El barato es malo?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Vendedor ✅</span>
+        <span class="burbuja-texto verde">Muy buena pregunta. Los dos tienen exactamente la misma fórmula activa — ibuprofeno 400mg — y hacen el mismo efecto. La diferencia es que uno es de marca (lleva más inversión en publicidad y presentación) y el otro es genérico. Para el dolor, los dos funcionan igual. ¿Prefiere el genérico y ahorra, o prefiere el de marca?</span>
+      </div>
+      <div class="burbuja">
+        <span class="burbuja-rol">Cliente</span>
+        <span class="burbuja-texto">Si son iguales, dame el de $1,80 entonces.</span>
+      </div>
+    </div>
+    <div class="consejo"><strong>Aprendizaje:</strong> No ocultes el genérico para vender el más caro, ni empujes el genérico sin explicar. La honestidad genera confianza a largo plazo. Un cliente que siente que lo orientaste bien volverá siempre a tu farmacia, aunque en otro lado sea más barato.</div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(4)">← Anterior</button>
+      <button class="btn btn-primario" onclick="mostrarModulo(6)">Ir a la evaluación →</button>
+    </div>
+  </div>
+
+  <!-- ====== MÓDULO 6: EVALUACIÓN ====== -->
+  <div class="modulo" id="mod-6">
+    <div class="seccion-header">
+      <div class="seccion-num">Evaluación Final</div>
+      <h2>Pon a prueba lo aprendido</h2>
+      <p>Responde estas preguntas para confirmar que los conceptos quedaron claros. ¡No hay límite de intentos!</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+    <!-- DATOS DEL PARTICIPANTE -->
+    <div class="datos-box" id="datos-participante">
+      <h3>Antes de empezar, cuéntanos quién eres</h3>
+      <p class="datos-explicacion">Necesitamos tu nombre y tu sucursal para poder identificar tu evaluación dentro del reporte general. Así tu supervisor sabrá que fuiste tú quien la completó y en qué punto de venta trabajas. Ningún dato se comparte fuera de la farmacia.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="participante-nombre">Nombre completo <span class="req">*</span></label>
+          <input type="text" id="participante-nombre" placeholder="Ej: María Fernanda Ortiz">
+        </div>
+        <div class="form-group">
+          <label for="participante-sucursal">Sucursal <span class="req">*</span></label>
+          <input type="text" id="participante-sucursal" placeholder="Ej: Sucursal Urdesa, Guayaquil">
+          <small>Escribe el nombre o número con el que se identifica tu local.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="aviso" id="aviso-datos"></div>
+
+    <!-- Q1 -->
+    <div class="quiz-box">
+      <h3>1. Un cliente llega molesto porque esperó mucho. ¿Cuál es la mejor respuesta?</h3>
+      <div class="quiz-opcion" onclick="responder(this,'A',1)"><span>A</span> "Siempre hay mucha gente a esta hora, no es mi culpa."</div>
+      <div class="quiz-opcion" onclick="responder(this,'B',1)"><span>B</span> "Tiene razón, disculpe la espera. ¿En qué le puedo ayudar ahora?"</div>
+      <div class="quiz-opcion" onclick="responder(this,'C',1)"><span>C</span> "Si no le gusta esperar, puede ir a otra farmacia."</div>
+      <div class="quiz-opcion" onclick="responder(this,'D',1)"><span>D</span> "Cálmese, que no es para tanto."</div>
+      <div class="quiz-feedback" id="fb-1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-box">
+      <h3>2. ¿Qué significa la técnica FAB?</h3>
+      <div class="quiz-opcion" onclick="responder(this,'A',2)"><span>A</span> Firme, Amable, Breve</div>
+      <div class="quiz-opcion" onclick="responder(this,'B',2)"><span>B</span> Feature (Característica), Advantage (Ventaja), Benefit (Beneficio)</div>
+      <div class="quiz-opcion" onclick="responder(this,'C',2)"><span>C</span> Farmacia, Atención, Bienvenida</div>
+      <div class="quiz-opcion" onclick="responder(this,'D',2)"><span>D</span> Fast, Accurate, Budget</div>
+      <div class="quiz-feedback" id="fb-2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-box">
+      <h3>3. Un cliente pide un antibiótico sin receta. ¿Qué haces?</h3>
+      <div class="quiz-opcion" onclick="responder(this,'A',3)"><span>A</span> Se lo vendo si parece que realmente lo necesita.</div>
+      <div class="quiz-opcion" onclick="responder(this,'B',3)"><span>B</span> Le explico que requiere receta médica por su seguridad y le sugiero consultar un médico.</div>
+      <div class="quiz-opcion" onclick="responder(this,'C',3)"><span>C</span> Le digo simplemente "no hay" para evitar el conflicto.</div>
+      <div class="quiz-opcion" onclick="responder(this,'D',3)"><span>D</span> Le pregunto para qué lo quiere y si suena grave, se lo vendo igual.</div>
+      <div class="quiz-feedback" id="fb-3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-box">
+      <h3>4. ¿Qué es la venta complementaria (cross-selling)?</h3>
+      <div class="quiz-opcion" onclick="responder(this,'A',4)"><span>A</span> Vender solo el producto más caro.</div>
+      <div class="quiz-opcion" onclick="responder(this,'B',4)"><span>B</span> Presionar al cliente para que lleve más de lo que necesita.</div>
+      <div class="quiz-opcion" onclick="responder(this,'C',4)"><span>C</span> Ofrecer productos relacionados que realmente complementan lo que el cliente necesita.</div>
+      <div class="quiz-opcion" onclick="responder(this,'D',4)"><span>D</span> Dar descuentos en productos que están por vencer.</div>
+      <div class="quiz-feedback" id="fb-4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-box">
+      <h3>5. ¿Cuál es el orden correcto del método E.A.R.?</h3>
+      <div class="quiz-opcion" onclick="responder(this,'A',5)"><span>A</span> Resolver → Escuchar → Aceptar</div>
+      <div class="quiz-opcion" onclick="responder(this,'B',5)"><span>B</span> Aceptar → Resolver → Escuchar</div>
+      <div class="quiz-opcion" onclick="responder(this,'C',5)"><span>C</span> Escuchar → Aceptar → Resolver</div>
+      <div class="quiz-opcion" onclick="responder(this,'D',5)"><span>D</span> Explicar → Argumentar → Rechazar</div>
+      <div class="quiz-feedback" id="fb-5"></div>
+    </div>
+
+    <div id="resultado-final" style="display:none" class="cierre">
+      <p id="resultado-resumen"></p>
+      <h2 id="resultado-texto">¡Excelente trabajo!</h2>
+      <p id="resultado-desc">Has completado el curso con éxito. Aplica estos conocimientos cada día y verás la diferencia en tu trabajo.</p>
+      <div style="margin-top:24px;font-size:2.5rem">🏆</div>
+      <button class="btn btn-descarga" id="btn-descargar-reporte" style="margin-top:20px">📄 Descargar mi reporte de resultados</button>
+      <p style="font-size:0.8rem;opacity:0.75;margin-top:10px">Guarda este archivo y entrégalo a tu supervisor, o súbelo al panel de resultados de la farmacia.</p>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secundario" onclick="mostrarModulo(5)">← Anterior</button>
+      <button class="btn btn-primario" onclick="verificarResultados()">Ver mis resultados</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const correctas = { 1: 'B', 2: 'B', 3: 'B', 4: 'C', 5: 'C' };
+  const explicaciones = {
+    1: { ok: "¡Correcto! Reconocer la molestia del cliente y ofrecer ayuda inmediata es la respuesta profesional.", fail: "Incorrecto. Culpar a la situación, ignorar al cliente o decirle que se calme solo aumenta su enojo." },
+    2: { ok: "¡Correcto! FAB = Característica, Ventaja y Beneficio. Es la forma más efectiva de presentar un producto.", fail: "Incorrecto. FAB viene del inglés: Feature (característica), Advantage (ventaja), Benefit (beneficio)." },
+    3: { ok: "¡Correcto! Es ilegal vender antibióticos sin receta. La explicación honesta y la sugerencia de consulta médica es lo profesional.", fail: "Incorrecto. Vender sin receta es ilegal y pone en riesgo la salud del cliente y la farmacia." },
+    4: { ok: "¡Correcto! La venta complementaria es ofrecer algo que realmente ayuda, nunca para manipular.", fail: "Incorrecto. El cross-selling ético ofrece productos complementarios que sí tienen sentido para la situación del cliente." },
+    5: { ok: "¡Correcto! Primero escuchar, luego aceptar la emoción, y finalmente resolver. Ese orden baja la tensión.", fail: "Incorrecto. El orden correcto es Escuchar → Aceptar → Resolver. Saltar pasos genera más conflicto." }
+  };
+
+  const preguntasTexto = {
+    1: "Un cliente llega molesto porque esperó mucho. ¿Cuál es la mejor respuesta?",
+    2: "¿Qué significa la técnica FAB?",
+    3: "Un cliente pide un antibiótico sin receta. ¿Qué haces?",
+    4: "¿Qué es la venta complementaria (cross-selling)?",
+    5: "¿Cuál es el orden correcto del método E.A.R.?"
+  };
+
+  let respuestas = {};
+
+  function responder(el, opcion, pregunta) {
+    const contenedor = el.parentElement;
+    const opciones = contenedor.querySelectorAll('.quiz-opcion');
+    opciones.forEach(o => { o.classList.remove('correcta','incorrecta'); o.style.pointerEvents='none'; });
+    const fb = document.getElementById('fb-' + pregunta);
+    const textoElegido = el.textContent.trim();
+    if (opcion === correctas[pregunta]) {
+      el.classList.add('correcta');
+      fb.textContent = '✅ ' + explicaciones[pregunta].ok;
+      fb.className = 'quiz-feedback show ok';
+      respuestas[pregunta] = { correcta: true, opcion: opcion, texto: textoElegido };
+    } else {
+      el.classList.add('incorrecta');
+      opciones.forEach(o => { if (o.children[0].textContent === correctas[pregunta]) o.classList.add('correcta'); });
+      fb.textContent = '❌ ' + explicaciones[pregunta].fail;
+      fb.className = 'quiz-feedback show fail';
+      respuestas[pregunta] = { correcta: false, opcion: opcion, texto: textoElegido };
+    }
+  }
+
+  function verificarResultados() {
+    const aviso = document.getElementById('aviso-datos');
+    const nombre = document.getElementById('participante-nombre').value.trim();
+    const sucursal = document.getElementById('participante-sucursal').value.trim();
+    const total = Object.keys(correctas).length;
+
+    // Paso 1: sin nombre o sucursal no podemos generar un reporte identificable
+    if (!nombre || !sucursal) {
+      aviso.textContent = '⚠️ Escribe tu nombre completo y tu sucursal antes de ver tus resultados. Los necesitamos para que tu evaluación quede identificada correctamente en el reporte.';
+      aviso.classList.add('show');
+      document.getElementById('datos-participante').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Paso 2: confirmamos que respondió las 5 preguntas antes de calcular el puntaje
+    const respondidas = Object.keys(respuestas).length;
+    if (respondidas < total) {
+      aviso.textContent = '⚠️ Todavía te falta responder ' + (total - respondidas) + ' pregunta(s). Contesta todas para poder calcular tu resultado final.';
+      aviso.classList.add('show');
+      return;
+    }
+
+    aviso.classList.remove('show');
+
+    const aciertos = Object.values(respuestas).filter(r => r.correcta).length;
+    const porcentaje = Math.round((aciertos / total) * 100);
+    const aprobado = aciertos >= 3;
+
+    const div = document.getElementById('resultado-final');
+    const resumen = document.getElementById('resultado-resumen');
+    const txt = document.getElementById('resultado-texto');
+    const desc = document.getElementById('resultado-desc');
+    div.style.display = 'block';
+
+    resumen.textContent = nombre + ' · Sucursal: ' + sucursal;
+
+    if (aciertos === total) {
+      txt.textContent = '¡Perfecto! ' + aciertos + '/' + total + ' correctas (' + porcentaje + '%)';
+      desc.textContent = 'Dominas todos los conceptos del curso. Estás listo para aplicar estas técnicas con tus clientes desde hoy.';
+    } else if (aprobado) {
+      txt.textContent = 'Bien hecho: ' + aciertos + '/' + total + ' correctas (' + porcentaje + '%)';
+      desc.textContent = 'Tienes una buena base. Repasa los módulos donde tuviste errores para reforzar esos conceptos.';
+    } else {
+      txt.textContent = aciertos + '/' + total + ' correctas (' + porcentaje + '%) — ¡Puedes mejorar!';
+      desc.textContent = 'Te recomendamos repasar el curso con calma. Cada módulo tiene información valiosa que te ayudará en el día a día.';
+    }
+
+    document.getElementById('btn-descargar-reporte').onclick = function () {
+      generarReporte({ nombre, sucursal, aciertos, total, porcentaje, aprobado });
+    };
+
+    div.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Genera un archivo HTML descargable con el detalle de resultados de la persona.
+  // Este archivo queda listo para que un supervisor lo revise individualmente
+  // o lo cargue en el panel de resultados para el análisis grupal.
+  function generarReporte({ nombre, sucursal, aciertos, total, porcentaje, aprobado }) {
+    const fecha = new Date();
+    const fechaLegible = fecha.toLocaleDateString('es-EC', { year: 'numeric', month: 'long', day: 'numeric' });
+    const horaLegible = fecha.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+
+    let filasDetalle = '';
+    for (let i = 1; i <= total; i++) {
+      const r = respuestas[i];
+      filasDetalle += '<tr><td>' + i + '. ' + preguntasTexto[i] + '</td>' +
+        '<td style="text-align:center">' + (r.correcta ? '✅ Correcta' : '❌ Incorrecta') + '</td></tr>';
+    }
+
+    const datos = {
+      tipo: 'reporte_evaluacion_curso_ventas_farmacia',
+      nombre, sucursal,
+      fecha: fecha.toISOString(),
+      aciertos, total, porcentaje, aprobado,
+      detalle: Object.keys(preguntasTexto).map(k => ({
+        pregunta: preguntasTexto[k],
+        correcta: respuestas[k].correcta
+      }))
+    };
+
+    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">' +
+      '<title>Reporte de evaluación — ' + nombre + '</title>' +
+      '<script type="application/json" id="datos-reporte">' + JSON.stringify(datos) + '<\/script>' +
+      '<style>' +
+      'body{font-family:Arial,sans-serif;background:#f4f6f5;color:#1c2b24;padding:40px;max-width:700px;margin:0 auto}' +
+      '.card{background:white;border-radius:14px;padding:32px;box-shadow:0 3px 16px rgba(0,0,0,.08)}' +
+      'h1{font-size:1.4rem;margin-bottom:4px}' +
+      '.sub{color:#556;margin-bottom:24px;font-size:.95rem}' +
+      '.badge{display:inline-block;padding:6px 16px;border-radius:20px;font-weight:700;font-size:.85rem;margin-bottom:20px}' +
+      '.badge.ok{background:#e8f7ef;color:#1a6a3d}.badge.fail{background:#fff0f0;color:#b03030}' +
+      'table{width:100%;border-collapse:collapse;font-size:.9rem}' +
+      'th{background:#1a7a4a;color:white;text-align:left;padding:10px 14px}' +
+      'td{padding:10px 14px;border-bottom:1px solid #e0e5e2}' +
+      '</style></head><body><div class="card">' +
+      '<h1>Reporte de evaluación — Curso de Ventas en Farmacia</h1>' +
+      '<p class="sub">' + nombre + ' · Sucursal: ' + sucursal + ' · ' + fechaLegible + ', ' + horaLegible + '</p>' +
+      '<span class="badge ' + (aprobado ? 'ok' : 'fail') + '">' + (aprobado ? 'APROBADO' : 'NO APROBADO') + ' — ' + aciertos + '/' + total + ' (' + porcentaje + '%)</span>' +
+      '<table><thead><tr><th>Pregunta</th><th>Resultado</th></tr></thead><tbody>' + filasDetalle + '</tbody></table>' +
+      '</div></body></html>';
+
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const nombreArchivo = 'reporte_' + nombre.trim().replace(/\s+/g, '_').toLowerCase() + '_' + fecha.toISOString().slice(0, 10) + '.html';
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function mostrarModulo(n) {
+    document.querySelectorAll('.modulo').forEach((m, i) => {
+      m.classList.toggle('visible', i === n);
+    });
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', i === n);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Si el enlace con el que se abrió la página termina en #evaluacion
+  // (por ejemplo, al escanear el código QR), se muestra directamente
+  // el módulo de evaluación en lugar de la introducción.
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.location.hash === '#evaluacion') {
+      mostrarModulo(6);
+    }
+  });
+</script>
+</body>
+</html>
